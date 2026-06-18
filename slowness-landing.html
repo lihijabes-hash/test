@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slowness — ריטריט הילה וולפסון Yoga Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #1E3D48;
+  --teal-soft: #3A5C68;
+  --aqua: #8FACB3;
+  --sand: #CBBB86;
+  --stone: #EDE9E2;
+  --gold: #C9A86A;
+  --cream: #FBF8F3;
+  --text: #2E3F44;
+  --text-soft: #6E8086;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--cream);
+  font-size: 16.5px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 600px; margin: 0 auto; padding: 0 32px; }
+em, .serif { font-family: 'Cormorant Garamond', serif; }
+.wave { display: block; width: 100%; height: auto; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(170deg, #FBF8F3 0%, #F3EFE6 55%, #E4E8E4 100%);
+  padding: 64px 0 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.wordmark { font-size: 11px; letter-spacing: 3px; color: var(--text-soft); margin-bottom: 56px; font-weight: 400; }
+.wordmark span { color: var(--gold); margin: 0 8px; }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(64px, 15vw, 104px);
+  letter-spacing: 6px;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 28px;
+}
+
+.hero-rule { width: 36px; height: 1px; background: var(--gold); margin: 0 auto 28px; opacity: 0.7; }
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(19px, 3.2vw, 23px);
+  color: var(--teal-soft);
+  max-width: 380px;
+  margin: 0 auto 64px;
+  line-height: 1.7;
+}
+
+.hero-meta { display: flex; justify-content: center; gap: 32px; padding-bottom: 56px; flex-wrap: wrap; }
+.meta-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.meta-label { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-soft); opacity: 0.75; }
+.meta-value { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--teal); letter-spacing: 0.3px; }
+
+/* RHYTHM STACK (hook) */
+.rhythm {
+  background: var(--cream);
+  padding: 100px 0 92px;
+  text-align: center;
+}
+
+.rhythm-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(34px, 7vw, 54px);
+  color: var(--text-soft);
+  line-height: 1.25;
+}
+
+.rhythm-line.accent {
+  color: var(--teal);
+  font-style: italic;
+}
+
+.rhythm-line.accent em { color: var(--gold); font-style: italic; }
+
+.rhythm-sub {
+  margin-top: 36px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--text-soft);
+  opacity: 0.8;
+}
+
+/* SECTIONS */
+.section { padding: 96px 0; }
+.section-stone { background: var(--stone); }
+.section-cream { background: var(--cream); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+}
+.eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--gold); opacity: 0.7; }
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(29px, 4.8vw, 40px);
+  line-height: 1.4;
+  color: var(--teal);
+  margin-bottom: 36px;
+}
+
+h2 i { color: var(--gold); font-style: italic; }
+
+.prose p { margin-bottom: 24px; color: var(--text); font-weight: 300; }
+.prose p:last-child { margin-bottom: 0; }
+.prose .lede {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--teal-soft);
+  line-height: 1.7;
+}
+
+/* OUTCOMES */
+.outcomes { list-style: none; margin-top: 48px; }
+.outcomes li {
+  display: flex; gap: 22px; padding: 26px 0;
+  border-bottom: 1px solid rgba(30,61,72,0.08);
+  font-size: 16px; line-height: 1.8; font-weight: 300;
+}
+.outcomes li:last-child { border-bottom: none; }
+.outcome-num {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 20px; color: var(--gold); flex-shrink: 0; min-width: 22px;
+}
+
+/* PROGRAM */
+.program-day {
+  background: var(--cream);
+  border-radius: 3px;
+  padding: 34px 36px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 32px -16px rgba(30,61,72,0.12);
+}
+.program-day:last-child { margin-bottom: 0; }
+
+.day-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 6px; }
+.day-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; }
+.day-name { font-family: 'Cormorant Garamond', serif; font-size: 21px; color: var(--teal); }
+.day-sub { font-size: 12px; color: var(--text-soft); padding-right: 38px; margin-bottom: 18px; opacity: 0.85; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+
+.day-items { list-style: none; padding-right: 38px; }
+.day-items li {
+  font-size: 14.5px; color: var(--text-soft); padding: 6px 0; font-weight: 300;
+  display: flex; gap: 10px;
+}
+.day-items li::before { content: '–'; color: var(--gold); flex-shrink: 0; }
+
+/* LOCATION */
+.location-card {
+  margin-top: 40px; text-align: center; padding: 44px 36px;
+  background: linear-gradient(160deg, var(--teal) 0%, var(--teal-soft) 100%);
+  border-radius: 3px;
+}
+.location-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; color: var(--stone); margin-bottom: 14px; letter-spacing: 0.5px; }
+.location-card p { font-size: 14.5px; color: rgba(237,233,226,0.62); line-height: 1.85; max-width: 360px; margin: 0 auto; font-weight: 300; }
+
+/* ABOUT */
+.about-wrap { display: flex; align-items: center; gap: 32px; margin-bottom: 8px; }
+.halo { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0.5; position: relative; }
+.halo::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--stone); }
+
+.about-quote {
+  margin-top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--teal-soft);
+  line-height: 1.7;
+  border-right: 2px solid var(--gold);
+  padding-right: 20px;
+}
+
+/* PULL QUOTE */
+.pull-section {
+  background: var(--stone);
+  padding: 88px 0;
+  text-align: center;
+}
+.pull-section .rhythm-line { font-size: clamp(26px, 5vw, 38px); }
+
+/* BRAND QUOTE */
+.quote-section { background: var(--teal); padding: 108px 0; text-align: center; }
+.quote-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin: 0 auto 36px; }
+.quote-section blockquote {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+  font-size: clamp(24px, 4.5vw, 34px); line-height: 1.55; color: var(--stone);
+  max-width: 460px; margin: 0 auto;
+}
+.quote-section .quote-sub {
+  margin-top: 24px; font-size: 14px; letter-spacing: 0.5px;
+  color: var(--sand); opacity: 0.75; font-family: 'Manrope', sans-serif;
+}
+
+/* PRICE */
+.price-section { text-align: center; padding: 108px 0 100px; }
+.price-amount { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(52px, 9vw, 76px); color: var(--teal); line-height: 1; margin: 8px 0 16px; }
+.price-desc { font-size: 14px; color: var(--text-soft); line-height: 2; margin-bottom: 52px; font-weight: 300; }
+
+.btn {
+  display: inline-block; background: transparent; color: var(--teal);
+  border: 1px solid var(--teal); padding: 19px 56px;
+  font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 400;
+  letter-spacing: 1.5px; text-decoration: none; border-radius: 2px;
+  transition: all 0.35s ease;
+}
+.btn:hover { background: var(--teal); color: var(--stone); }
+
+.price-note { margin-top: 28px; font-size: 13px; color: var(--text-soft); line-height: 1.9; opacity: 0.85; }
+
+/* FOOTER */
+footer { background: var(--stone); padding: 64px 32px 48px; text-align: center; }
+.footer-mark { font-family: 'Cormorant Garamond', serif; font-size: 19px; letter-spacing: 1.5px; color: var(--teal); margin-bottom: 6px; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--gold); margin-bottom: 18px; opacity: 0.9; }
+footer p { font-size: 12.5px; color: var(--text-soft); line-height: 2; letter-spacing: 0.3px; }
+
+/* STICKY CTA */
+.sticky-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--cream); border-top: 1px solid rgba(30,61,72,0.1);
+  padding: 14px 24px; z-index: 100; text-align: center;
+}
+.sticky-bar a { color: var(--teal); text-decoration: none; font-size: 12.5px; font-weight: 500; letter-spacing: 1.5px; }
+
+@media (max-width: 640px) {
+  .sticky-bar { display: block; }
+  body { padding-bottom: 54px; }
+  .hero { padding-top: 48px; }
+  .hero-meta { gap: 22px; }
+  .section, .rhythm, .quote-section, .price-section, .pull-section { padding: 72px 0; }
+  .program-day { padding: 28px 24px; }
+  .day-items, .day-sub { padding-right: 0; }
+  .day-items { margin-top: 4px; }
+  .location-card { padding: 36px 26px; }
+  .about-wrap { flex-direction: column; text-align: center; gap: 20px; }
+  .about-quote { border-right: none; border-top: 2px solid var(--gold); padding-right: 0; padding-top: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <p class="wordmark">HILA WOLFSON <span>·</span> YOGA STUDIO</p>
+    <h1 class="hero-title">Slowness</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">שלושה ימים שבהם שום דבר לא רץ.<br>גם את לא.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">מתי</span><span class="meta-value">אוגוסט</span></div>
+      <div class="meta-item"><span class="meta-label">משך</span><span class="meta-value">חמישי–שבת</span></div>
+      <div class="meta-item"><span class="meta-label">היכן</span><span class="meta-value">קיבוץ מורן</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,55 C180,90 340,20 540,50 C740,80 860,15 1080,45 C1240,68 1340,40 1440,55 L1440,110 L0,110 Z" fill="#FBF8F3"/>
+  </svg>
+</header>
+
+<!-- RHYTHM HOOK -->
+<section class="rhythm">
+  <div class="container">
+    <p class="rhythm-line">לעצור.</p>
+    <p class="rhythm-line">לנשום.</p>
+    <p class="rhythm-line accent">לחזור — <em>למרכז.</em></p>
+    <p class="rhythm-sub">זה כל התוכנית. וזה מספיק.</p>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section class="section section-stone">
+  <div class="container">
+    <p class="eyebrow">למה זה קורה</p>
+    <div class="prose">
+      <p class="lede">לא כי לא ניסית. ניסית הרבה.</p>
+      <p>עובדת. נותנת. מחזיקה את כולם. ובין כל זה — השאלות שבאמת מעניינות אותך נדחקות לסוף התור.</p>
+      <p>זה לא בעיה של ידע. זה בעיה של זמן — זמן בלי מישהו שצריך אותך. שלושה ימים בלי טלפון שמצלצל בשבילך.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION + OUTCOMES -->
+<section class="section section-cream">
+  <div class="container">
+    <p class="eyebrow">Slowness</p>
+    <h2>שלושה ימים לעמוד בתוך<br>התנועה שלך — לא לברוח ממנה</h2>
+    <div class="prose">
+      <p>זה לא ריטריט שמלמד אותך עוד טכניקה. זה ריטריט שמחזיר אותך למה שכבר יש לך — ונותן לו צורה.</p>
+    </div>
+
+    <ul class="outcomes">
+      <li><span class="outcome-num">I</span><span>תדעי מה מניע אותך — ומה מעצור אותך. ותזכרי את זה גם בחזרה לשגרה</span></li>
+      <li><span class="outcome-num">II</span><span>תפגשי את החוזקות שלך מהגוף — לא מרשימה שכתבו לך</span></li>
+      <li><span class="outcome-num">III</span><span>תכתבי. ממש, עם יד על דף. כי תנועה פנימית צריכה צורה</span></li>
+      <li><span class="outcome-num">IV</span><span>תזוזי — יוגה, נשימה, עמידות הפוכות. לא ריגוש. דיוק</span></li>
+      <li><span class="outcome-num">V</span><span>תחזרי עם כיוון — לא עם עוד תיאוריה</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="section section-stone">
+  <div class="container">
+    <p class="eyebrow">המסגרת</p>
+    <h2>שלושה ימים, בלי לדלג על אף שלב</h2>
+
+    <div class="program-day">
+      <div class="day-head"><span class="day-num">I</span><span class="day-name">חמישי</span></div>
+      <p class="day-sub">הנשימה הראשונה</p>
+      <ul class="day-items">
+        <li>הגעה, התארגנות ומעגל פתיחה</li>
+        <li>תרגול כתיבה ראשון</li>
+        <li>תרגול העמקה</li>
+        <li>ארוחת ערב ומדורה</li>
+      </ul>
+    </div>
+
+    <div class="program-day">
+      <div class="day-head"><span class="day-num">II</span><span class="day-name">שישי</span></div>
+      <p class="day-sub">היום העמוק</p>
+      <ul class="day-items">
+        <li>נשימה, ישיבה שקטה וכתיבה — מוקדם בבוקר</li>
+        <li>תרגול העמקה</li>
+        <li>זמן חופשי, שיח פילוסופי</li>
+        <li>סדנת עמידות הפוכות — הבסיס והדרך</li>
+        <li>ארוחת ערב בלבן</li>
+        <li>סדנת כתיבה עם דנה לרר</li>
+        <li>מדורה</li>
+      </ul>
+    </div>
+
+    <div class="program-day">
+      <div class="day-head"><span class="day-num">III</span><span class="day-name">שבת</span></div>
+      <p class="day-sub">השילוב</p>
+      <ul class="day-items">
+        <li>נשימה, ישיבה שקטה וכתיבה</li>
+        <li>תרגול סיום</li>
+        <li>מעגל סיום וצ'ק־אאוט</li>
+        <li>אופציה: עיסוי בתשלום נפרד</li>
+      </ul>
+    </div>
+
+    <div class="location-card">
+      <h3>קיבוץ מורן, הגליל</h3>
+      <p>מרחב ירוק ושקט בצפון הארץ. נוף, טבע, ומרחק מהרעש של היומיום — המקום עושה חלק גדול מהעבודה.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT HILA -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="halo"></div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:14px;">מי מובילה</p>
+        <h2 style="margin-bottom:0; font-size: clamp(26px,4vw,34px);">הילה וולפסון</h2>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:32px;">
+      <p>לא עוד מורה ליוגה. מישהי שמלמדת אותך לעמוד בתוך הגל — לא לברוח ממנו.</p>
+      <p>היוגה שלה היא לא הרפיה כקישוט. היא עבודה מדויקת ושקטה: לדעת איפה הציר שלך, ולהחזיק בו גם כשהקרקע זזה.</p>
+    </div>
+    <p class="about-quote">"את לא בורחת מהגל. את לומדת לעמוד בתוכו."</p>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="pull-section">
+  <div class="container">
+    <p class="rhythm-line accent">זה לא ריטריט בריחה.<br>זה ריטריט <em>עמידה</em>.</p>
+  </div>
+</section>
+
+<!-- BRAND QUOTE -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-mark"></div>
+    <blockquote>Stand in motion.<br>Return to center.</blockquote>
+    <p class="quote-sub">עמדי בתנועה. חזרי למרכז.</p>
+  </div>
+</section>
+
+<!-- PRICE + CTA -->
+<section class="price-section section-cream" id="join">
+  <div class="container">
+    <p class="eyebrow" style="justify-content:center;">הצטרפות</p>
+    <h2>אוגוסט. שלושה ימים. <i>את.</i></h2>
+    <div class="price-amount">3,500 ₪</div>
+    <p class="price-desc">לכל הריטריט · חמישי–שבת<br>חדר זוגי · לינה וארוחות כלולים</p>
+    <a href="#" class="btn">שומרת לעצמי מקום</a>
+    <p class="price-note">המקומות מוגבלים. גם הקיץ.<br>ההרשמה דרך הלינק — לחצי ועברי לטופס.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-mark">Hila Wolfson</p>
+  <p class="footer-tagline">Stand in motion. Return to center.</p>
+  <p>Yoga Studio · Slowness Retreat · אוגוסט<br>קיבוץ מורן, הגליל</p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-bar"><a href="#join">שומרת לעצמי מקום ←</a></div>
+
+</body>
+</html>
